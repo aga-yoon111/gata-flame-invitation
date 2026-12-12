@@ -4,7 +4,8 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, ChevronLeft, MapPin, Volume2, VolumeX, X } from "lucide-react";
 
-import seal from "@/assets/panem-seal.png.asset.json";
+import seal from "@/assets/panem-seal-hd.png.asset.json";
+import parachute from "@/assets/sponsor-parachute.webp.asset.json";
 import lighter from "@/assets/lighter-symbol.webp.asset.json";
 import rose from "@/assets/white-rose.webp.asset.json";
 import song from "@/assets/hanging-tree.mp3.asset.json";
@@ -171,14 +172,17 @@ function Summons({ next }: PageProps) {
           aria-hidden
           className="animate-spin-slow absolute -inset-2 rounded-full border border-dashed border-primary/50"
         />
-        <div aria-hidden className="absolute inset-1 rounded-full border border-primary/25" />
+        <div
+          aria-hidden
+          className="absolute inset-1 rounded-full border border-primary/25 bg-[radial-gradient(circle,var(--ember-deep)_0%,transparent_72%)] opacity-70"
+        />
         <img
           src={seal.url}
           alt="Símbolo de Panem"
-          width={600}
-          height={600}
+          width={960}
+          height={960}
           fetchPriority="high"
-          className="relative size-52"
+          className="relative size-52 drop-shadow-[0_0_10px_var(--ember-deep)]"
         />
       </div>
       <h1 className="title-capitol mt-2">
@@ -389,36 +393,20 @@ function Warning({ next }: PageProps) {
 
 function Parachute() {
   return (
-    <svg viewBox="0 0 160 190" className="h-44 w-auto drop-shadow-[0_0_18px_var(--ember)]" aria-hidden>
-      <defs>
-        <linearGradient id="silk" x1="0" x2="1">
-          <stop offset="0" stopColor="oklch(0.62 0.01 250)" />
-          <stop offset="0.45" stopColor="oklch(0.95 0.01 250)" />
-          <stop offset="1" stopColor="oklch(0.6 0.01 250)" />
-        </linearGradient>
-        <linearGradient id="tin" x1="0" x2="1">
-          <stop offset="0" stopColor="oklch(0.5 0.01 250)" />
-          <stop offset="0.5" stopColor="oklch(0.9 0.01 250)" />
-          <stop offset="1" stopColor="oklch(0.5 0.01 250)" />
-        </linearGradient>
-      </defs>
-      <path d="M8 78 C8 30 42 6 80 6 C118 6 152 30 152 78 C140 68 128 68 116 78 C104 68 92 68 80 78 C68 68 56 68 44 78 C32 68 20 68 8 78 Z" fill="url(#silk)" />
-      <g stroke="oklch(0.45 0.01 250)" strokeWidth="1" fill="none">
-        <path d="M80 6 C62 24 48 50 44 78" />
-        <path d="M80 6 L80 78" />
-        <path d="M80 6 C98 24 112 50 116 78" />
-      </g>
-      <g stroke="oklch(0.8 0.01 250)" strokeWidth="1">
-        <path d="M8 78 L68 146" />
-        <path d="M44 78 L74 146" />
-        <path d="M80 78 L80 146" />
-        <path d="M116 78 L86 146" />
-        <path d="M152 78 L92 146" />
-      </g>
-      <rect x="62" y="146" width="36" height="38" rx="6" fill="url(#tin)" />
-      <rect x="62" y="156" width="36" height="3" fill="oklch(0.4 0.01 250)" />
-      <circle cx="80" cy="171" r="6" fill="none" stroke="oklch(0.35 0.01 250)" strokeWidth="1.5" />
-    </svg>
+    <span className="relative flex items-center justify-center">
+      <span
+        aria-hidden
+        className="animate-glow-pulse absolute size-44 rounded-full bg-[radial-gradient(circle,var(--ember)_0%,var(--ember-deep)_40%,transparent_72%)] opacity-70 blur-xl"
+      />
+      <img
+        src={parachute.url}
+        alt=""
+        width={498}
+        height={700}
+        loading="lazy"
+        className="relative h-52 w-auto drop-shadow-[0_0_14px_var(--gold-light)]"
+      />
+    </span>
   );
 }
 
