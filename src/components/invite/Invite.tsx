@@ -278,16 +278,16 @@ function Countdown({ next }: PageProps) {
   ];
   return (
     <>
-      <h1 className="title-capitol text-foreground">
-        <span className="block text-2xl tracking-[0.18em]">XVI anos de</span>
+      <h1 className="title-capitol">
+        <span className="block text-2xl tracking-[0.18em] text-gold-light">XVI anos de</span>
         <span className="text-fire mt-3 block text-6xl">Ágata</span>
       </h1>
       <Divider />
       <div>
-        <p className="title-capitol text-[clamp(1rem,5vw,1.35rem)] tracking-[0.04em] whitespace-nowrap text-foreground">
+        <p className="title-capitol text-[1.35rem] tracking-[0.14em] text-foreground">
           20 · Fevereiro · 2027
         </p>
-        <p className="title-capitol mt-3 text-base tracking-[0.14em] text-foreground">
+        <p className="title-capitol mt-3 text-base tracking-[0.14em] text-muted-foreground">
           Sábado · das 19:45 às 2h
         </p>
       </div>
@@ -359,7 +359,7 @@ function Venue({ next }: PageProps) {
   return (
     <>
       <div className="flex flex-col items-center gap-3">
-        <MapPin className="size-9 text-destructive" aria-hidden />
+        <MapPin className="size-9 text-ember" aria-hidden />
         <h1 className="title-capitol text-fire text-4xl">Espaço Gattai</h1>
       </div>
       <p className="text-xl leading-snug">
@@ -369,14 +369,14 @@ function Venue({ next }: PageProps) {
       </p>
       <Divider />
       <div>
-        <p className="title-capitol text-[clamp(1rem,5vw,1.5rem)] tracking-[0.04em] whitespace-nowrap text-gold-light">
-          20 · Fevereiro · 2027
+        <p className="title-capitol text-2xl tracking-[0.08em] text-gold-light">
+          20 de fevereiro de 2027
         </p>
         <p className="title-capitol mt-3 text-xl tracking-[0.14em] text-foreground">19:45 – 2h</p>
       </div>
       <div className="flex w-full flex-col gap-4">
         <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-capitol">
-          <MapPin className="size-4 text-destructive" aria-hidden />
+          <MapPin className="size-4" aria-hidden />
           Abrir no mapa
         </a>
         <NextButton onClick={next}>Traje &amp; Imersão</NextButton>
@@ -408,7 +408,7 @@ function DressCode({ next }: PageProps) {
         title="Imersão"
         icon={<Clapperboard className="size-8 text-destructive" strokeWidth={1.5} aria-hidden />}
       >
-        <p className="text-balance">Quer entrar no clima? Assista aos filmes.</p>
+        <p>Quer entrar no clima? Assista aos filmes.</p>
       </Box>
       <NextButton onClick={next}>Aviso</NextButton>
     </>
@@ -431,9 +431,7 @@ function Warning({ next }: PageProps) {
       >
         <p>
           Às 19:45 começa a Colheita, e a noite tem uma programação{" "}
-          <span className="whitespace-nowrap">
-            <em className="font-semibold text-gold-light">muito</em> específica.
-          </span>
+          <em className="font-semibold text-gold-light">muito</em> específica.
         </p>
         <p className="text-balance">
           Por isso, é extremamente <span className="whitespace-nowrap">importante ser pontual.</span>

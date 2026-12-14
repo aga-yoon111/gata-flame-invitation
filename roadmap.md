@@ -1,8 +1,8 @@
 # Ajustes pontuais pedidos pela Ágata
 
-- [x] Ajustar a data da localização e deixar os ícones de mapa vermelhos.
-- [x] Trocar somente a cor de “XVI anos de” por um tom claro não vermelho.
-- [x] Organizar as linhas de Traje e Não se atrase sem mudar os textos.
-- [x] Simplificar a mensagem do WhatsApp, preservando o nome digitado.
-- [x] Conferir as quebras em celulares de 320, 360 e 390 px e em tela grande; corrigir também a data da contagem, Imersão e “muito específica”.
-- [x] Rodar os seis testes e conferir o convite atualizado; verificar o link de WhatsApp sem enviar mensagens nem registrar nomes de teste.
+- [x] Desfazer os demais ajustes da rodada anterior, sem alterar outras partes do convite.
+- [x] Manter a mensagem curta do WhatsApp com o nome digitado.
+- [x] Manter “do seu jeito”, “importante ser pontual” e “muito da experiência” organizados nas linhas.
+- [x] Deixar “XVI anos de” em dourado, diferente de “Ágata”.
+- [x] Deixar “Sábado · das 19:45 às 2h” num branco um pouco mais escuro.
+- [x] Conferir os ajustes no celular e rodar os testes, sem enviar mensagens nem registrar convidados.
