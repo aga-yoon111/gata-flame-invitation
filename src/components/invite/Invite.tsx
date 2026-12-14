@@ -359,7 +359,7 @@ function Venue({ next }: PageProps) {
   return (
     <>
       <div className="flex flex-col items-center gap-3">
-        <MapPin className="size-9 text-ember" aria-hidden />
+        <MapPin className="size-9 text-destructive" aria-hidden />
         <h1 className="title-capitol text-fire text-4xl">Espaço Gattai</h1>
       </div>
       <p className="text-xl leading-snug">
@@ -369,8 +369,8 @@ function Venue({ next }: PageProps) {
       </p>
       <Divider />
       <div>
-        <p className="title-capitol text-2xl tracking-[0.08em] text-gold-light">
-          20 de fevereiro de 2027
+        <p className="title-capitol whitespace-nowrap text-2xl tracking-[0.08em] text-gold-light">
+          20 · fevereiro · 2027
         </p>
         <p className="title-capitol mt-3 text-xl tracking-[0.14em] text-foreground">19:45 – 2h</p>
       </div>
@@ -433,17 +433,13 @@ function Warning({ next }: PageProps) {
           Às 19:45 começa a Colheita, e a noite tem uma programação{" "}
           <em className="font-semibold text-gold-light">muito</em> específica.
         </p>
-        <p className="text-balance">
-          Por isso, é extremamente <span className="whitespace-nowrap">importante ser pontual.</span>
-        </p>
+        <p>Por isso, é extremamente importante ser pontual.</p>
         <p>
           Caso contrário, perderá{" "}
-          <span className="whitespace-nowrap">
-            <strong className="font-bold text-ember uppercase underline decoration-2 underline-offset-4">
-              muito
-            </strong>{" "}
-            da experiência.
-          </span>
+          <strong className="font-bold text-ember uppercase underline decoration-2 underline-offset-4">
+            muito
+          </strong>{" "}
+          da experiência.
         </p>
       </Box>
       <NextButton onClick={next}>Sugestões</NextButton>
