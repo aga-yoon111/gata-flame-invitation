@@ -123,10 +123,14 @@ function Divider({ className }: { className?: string }) {
 function Frame({ children }: { children: ReactNode }) {
   const corner = "absolute size-8 border-primary/90";
   return (
-    <div className="relative w-full bg-linear-to-b from-card/60 to-card/20 px-7 py-10 backdrop-blur-[2px]">
+    <div className="relative w-full bg-linear-to-b from-card/70 to-card/20 px-7 py-10 shadow-[0_20px_55px_-38px_var(--primary)] backdrop-blur-[2px]">
       <span
         aria-hidden
-        className="absolute top-0 right-8 left-8 h-px bg-linear-to-r from-primary via-gold-light to-primary"
+        className="absolute top-0 right-8 left-8 h-px bg-linear-to-r from-transparent via-gold-light to-transparent shadow-[0_0_12px_var(--primary)]"
+      />
+      <span
+        aria-hidden
+        className="absolute top-1 right-14 left-14 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent"
       />
       <span aria-hidden className={cn(corner, "top-0 left-0 border-t border-l")} />
       <span aria-hidden className={cn(corner, "top-0 right-0 border-t border-r")} />
@@ -144,11 +148,13 @@ function Frame({ children }: { children: ReactNode }) {
 function Box({
   tone,
   title,
+  titleClassName,
   children,
   icon,
 }: {
   tone: "gold" | "ember" | "red";
   title: string;
+  titleClassName?: string;
   children: ReactNode;
   icon?: ReactNode;
 }) {
@@ -156,13 +162,24 @@ function Box({
     tone
   ];
   return (
-    <section className="relative w-full border border-border bg-card/70 px-6 py-7">
+    <section className="relative w-full border border-primary/30 bg-linear-to-b from-card/90 to-card/55 px-6 py-7 shadow-[0_18px_45px_-35px_var(--primary),inset_0_0_28px_oklch(1_0_0/0.015)]">
       <span
         aria-hidden
-        className={cn("pointer-events-none absolute -top-px -right-px -left-px h-5 rounded-[2px] border-t-[3px] border-r border-l border-current shadow-[0_-5px_18px_-7px_currentColor]", top)}
+        className={cn(
+          "pointer-events-none absolute -top-px right-0 left-0 h-0.5 bg-linear-to-r from-transparent via-current to-transparent shadow-[0_0_14px_1px_currentColor]",
+          top,
+        )}
+      />
+      <span
+        aria-hidden
+        className={cn("pointer-events-none absolute top-0 left-0 h-5 w-5 border-t border-l", top)}
+      />
+      <span
+        aria-hidden
+        className={cn("pointer-events-none absolute top-0 right-0 h-5 w-5 border-r border-t", top)}
       />
       {icon && <div className="mb-3 flex justify-center">{icon}</div>}
-      <h2 className="title-capitol text-gold mb-3 text-2xl">{title}</h2>
+      <h2 className={cn("title-capitol text-gold mb-3 text-2xl", titleClassName)}>{title}</h2>
       <div className="space-y-3 text-xl leading-snug">{children}</div>
     </section>
   );
@@ -185,14 +202,6 @@ function Summons({ next }: PageProps) {
         <div
           aria-hidden
           className="animate-glow-pulse absolute inset-0 rounded-full bg-[radial-gradient(circle,var(--ember)_0%,var(--ember-deep)_35%,transparent_70%)] blur-xl"
-        />
-        <div
-          aria-hidden
-          className="animate-spin-slow absolute -inset-2 rounded-full border border-dashed border-primary/50"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-1 rounded-full border border-primary/25 bg-[radial-gradient(circle,var(--ember-deep)_0%,transparent_72%)] opacity-70"
         />
         <img
           src={seal.url}
@@ -267,9 +276,9 @@ function Countdown({ next }: PageProps) {
   ];
   return (
     <>
-      <h1 className="title-capitol">
-        <span className="block text-2xl tracking-[0.18em] text-ember">XVI anos de</span>
-        <span className="text-fire mt-3 block text-6xl">Ágata</span>
+      <h1 className="title-capitol text-destructive">
+        <span className="block text-2xl tracking-[0.18em]">XVI anos de</span>
+        <span className="mt-3 block text-6xl">Ágata</span>
       </h1>
       <Divider />
       <div>
@@ -287,7 +296,14 @@ function Countdown({ next }: PageProps) {
           aria-label="Contagem regressiva"
         >
           {cells.map(([label, value]) => (
-            <div key={label} className="border border-border bg-card/70 py-4">
+            <div
+              key={label}
+              className="relative border border-primary/30 bg-linear-to-b from-card/90 to-card/50 py-4 shadow-[inset_0_1px_12px_oklch(1_0_0/0.02)]"
+            >
+              <span
+                aria-hidden
+                className="absolute top-0 right-3 left-3 h-px bg-linear-to-r from-transparent via-primary/80 to-transparent"
+              />
               <div className="font-serif text-4xl font-bold text-primary tabular-nums">
                 {value === undefined ? "--" : String(value).padStart(2, "0")}
               </div>
@@ -341,8 +357,7 @@ function Venue({ next }: PageProps) {
   return (
     <>
       <div className="flex flex-col items-center gap-3">
-        <MapPin className="size-9 text-ember" aria-hidden />
-        <p className="title-capitol text-sm tracking-[0.2em] text-ember">A arena</p>
+        <MapPin className="size-9 text-destructive" aria-hidden />
         <h1 className="title-capitol text-fire text-4xl">Espaço Gattai</h1>
       </div>
       <p className="text-xl leading-snug">
@@ -373,11 +388,21 @@ function Venue({ next }: PageProps) {
 function DressCode({ next }: PageProps) {
   return (
     <>
-      <Box tone="ember" title="Traje">
+      <Box
+        tone="ember"
+        title="Traje"
+        icon={<span aria-hidden className="text-3xl">🏹</span>}
+      >
         <p>Venha inspirado no universo de Jogos Vorazes! Distritos, Capital ou do seu jeito.</p>
-        <p className="font-bold text-destructive">(não venha de vermelho)</p>
+        <p className="title-capitol mt-4 border border-destructive/60 bg-destructive/10 px-3 py-2.5 text-sm tracking-[0.12em] text-destructive shadow-[0_0_20px_-12px_var(--destructive)]">
+          (não venha de vermelho)
+        </p>
       </Box>
-      <Box tone="gold" title="Imersão">
+      <Box
+        tone="gold"
+        title="Imersão"
+        icon={<span aria-hidden className="text-3xl">🎬</span>}
+      >
         <p>Quer entrar no clima? Assista aos filmes.</p>
       </Box>
       <NextButton onClick={next}>Aviso</NextButton>
@@ -396,6 +421,7 @@ function Warning({ next }: PageProps) {
       <Box
         tone="red"
         title="Não se atrase"
+        titleClassName="text-[1.75rem]"
         icon={<Hourglass className="size-8 text-destructive" strokeWidth={1.5} aria-hidden />}
       >
         <p>
@@ -441,10 +467,14 @@ function GiftCard({ children, className }: { children: ReactNode; className?: st
   return (
     <div
       className={cn(
-        "flex min-h-36 flex-col items-center justify-center gap-2 border border-border bg-card p-2.5 text-center",
+        "relative flex min-h-36 flex-col items-center justify-center gap-2 border border-primary/30 bg-linear-to-b from-card to-card/60 p-2.5 text-center shadow-[0_12px_25px_-22px_var(--primary)]",
         className,
       )}
     >
+      <span
+        aria-hidden
+        className="absolute top-0 right-4 left-4 h-px bg-linear-to-r from-transparent via-primary/70 to-transparent"
+      />
       {children}
     </div>
   );
@@ -503,14 +533,14 @@ function Gifts({ next }: PageProps) {
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-40 bg-background/35 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in" />
-          <Dialog.Content className="fixed top-1/2 left-1/2 z-50 max-h-[86dvh] w-[calc(100%-2.5rem)] max-w-[370px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-primary bg-popover p-5 pt-12 text-center text-popover-foreground shadow-[0_0_50px_-10px_var(--ember)] data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-95">
+          <Dialog.Content className="fixed top-1/2 left-1/2 z-50 max-h-[86dvh] w-[calc(100%-2.5rem)] max-w-[370px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-primary/70 bg-popover p-5 pt-12 text-center text-popover-foreground outline outline-primary/15 outline-offset-4 shadow-[0_0_50px_-10px_var(--ember)] data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-95">
             <Dialog.Close
               aria-label="Fechar"
               className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full border border-border text-primary hover:border-primary"
             >
               <X className="size-5" />
             </Dialog.Close>
-            <Dialog.Title className="mb-4 text-xl font-semibold text-gold-light">
+            <Dialog.Title className="title-capitol mb-4 text-lg text-gold-light">
               Sugestões de presente
             </Dialog.Title>
             <Dialog.Description className="sr-only">
@@ -519,11 +549,17 @@ function Gifts({ next }: PageProps) {
             <div className="grid grid-cols-2 gap-3">
               <GiftCard>
                 <GiftImage src={giftTops.url} alt="Roupas de cima" w={1310} h={1201} />
-                <p className={label}>Top - tamanho P</p>
+                <p className={cn(label, "flex flex-col gap-1")}>
+                  <span>Top</span>
+                  <span>Tamanho P</span>
+                </p>
               </GiftCard>
               <GiftCard>
                 <GiftImage src={giftBottoms.url} alt="Roupas de baixo" w={520} h={475} />
-                <p className={label}>Bottom - tamanho 36</p>
+                <p className={cn(label, "flex flex-col gap-1")}>
+                  <span>Bottom</span>
+                  <span>Tamanho 36</span>
+                </p>
               </GiftCard>
               <GiftCard>
                 <GiftImage src={giftMakeup.url} alt="Maquiagens e perfumes" w={640} h={320} />
@@ -608,7 +644,7 @@ function Note({ n, small, children }: { n: number; small?: boolean; children: Re
         {n}
       </span>
       <span
-        className={cn("pt-0.5 leading-snug", small ? "text-base text-muted-foreground" : "text-lg")}
+        className={cn("pt-0.5 text-lg leading-snug", small && "text-muted-foreground")}
       >
         {children}
       </span>
@@ -666,8 +702,8 @@ function Rsvp() {
         <h1 className="title-capitol text-fire mt-3 text-3xl">Confirme sua presença</h1>
       </div>
       <div className="space-y-1 text-xl leading-snug">
-        <p>Esse dia não será o mesmo sem você</p>
-        <p className="text-gold-light italic">Faça parte dessa noite inesquecível</p>
+        <p>Esse dia não será o mesmo sem você.</p>
+        <p className="text-gold-light italic">Faça parte dessa noite inesquecível!</p>
       </div>
       <form onSubmit={submit} className="flex w-full flex-col gap-4" noValidate>
         <label htmlFor="rsvp-name" className="sr-only">
