@@ -15,7 +15,7 @@ describe("confirmação de presença", () => {
     const url = new URL(whatsappConfirmationUrl("Katniss Everdeen"));
     expect(`${url.origin}${url.pathname}`).toBe("https://wa.me/5511913224503");
     expect(url.searchParams.get("text")).toBe(
-      "Olá! Meu nome é Katniss Everdeen e confirmo minha presença na festa. 🔥❤️",
+      "Olá! Meu nome é Katniss Everdeen e confirmo minha presença na festa! 🔥❤️",
     );
   });
 

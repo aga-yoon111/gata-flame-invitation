@@ -3,7 +3,7 @@ export const PIX_KEY = "102ce4fa-f44b-4be6-aa23-b35e39edfaa8";
 const WHATSAPP_NUMBER = "5511913224503";
 
 export function whatsappConfirmationUrl(fullName: string) {
-  const message = `Olá! Meu nome é ${fullName} e confirmo minha presença na festa. 🔥❤️`;
+  const message = `Olá! Meu nome é ${fullName} e confirmo minha presença na festa! 🔥❤️`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
