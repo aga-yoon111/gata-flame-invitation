@@ -14,8 +14,9 @@ describe("confirmação de presença", () => {
   it("abre o WhatsApp da Ágata com o nome digitado", () => {
     const url = new URL(whatsappConfirmationUrl("Katniss Everdeen"));
     expect(`${url.origin}${url.pathname}`).toBe("https://wa.me/5511913224503");
-    expect(url.searchParams.get("text")).toContain("Meu nome é Katniss Everdeen");
-    expect(url.searchParams.get("text")).toContain("confirmo minha presença na festa da Ágata");
+    expect(url.searchParams.get("text")).toBe(
+      "Olá! Meu nome é Katniss Everdeen e confirmo minha presença na festa. 🔥❤️",
+    );
   });
 
   it("usa a chave Pix atualizada", () => {

@@ -278,13 +278,13 @@ function Countdown({ next }: PageProps) {
   ];
   return (
     <>
-      <h1 className="title-capitol text-destructive">
+      <h1 className="title-capitol text-foreground">
         <span className="block text-2xl tracking-[0.18em]">XVI anos de</span>
         <span className="text-fire mt-3 block text-6xl">Ágata</span>
       </h1>
       <Divider />
       <div>
-        <p className="title-capitol text-[1.35rem] tracking-[0.14em] text-foreground">
+        <p className="title-capitol text-[clamp(1rem,5vw,1.35rem)] tracking-[0.04em] whitespace-nowrap text-foreground">
           20 · Fevereiro · 2027
         </p>
         <p className="title-capitol mt-3 text-base tracking-[0.14em] text-foreground">
@@ -359,7 +359,7 @@ function Venue({ next }: PageProps) {
   return (
     <>
       <div className="flex flex-col items-center gap-3">
-        <MapPin className="size-9 text-ember" aria-hidden />
+        <MapPin className="size-9 text-destructive" aria-hidden />
         <h1 className="title-capitol text-fire text-4xl">Espaço Gattai</h1>
       </div>
       <p className="text-xl leading-snug">
@@ -369,14 +369,14 @@ function Venue({ next }: PageProps) {
       </p>
       <Divider />
       <div>
-        <p className="title-capitol text-2xl tracking-[0.08em] text-gold-light">
-          20 de fevereiro de 2027
+        <p className="title-capitol text-[clamp(1rem,5vw,1.5rem)] tracking-[0.04em] whitespace-nowrap text-gold-light">
+          20 · Fevereiro · 2027
         </p>
         <p className="title-capitol mt-3 text-xl tracking-[0.14em] text-foreground">19:45 – 2h</p>
       </div>
       <div className="flex w-full flex-col gap-4">
         <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-capitol">
-          <MapPin className="size-4" aria-hidden />
+          <MapPin className="size-4 text-destructive" aria-hidden />
           Abrir no mapa
         </a>
         <NextButton onClick={next}>Traje &amp; Imersão</NextButton>
@@ -395,7 +395,10 @@ function DressCode({ next }: PageProps) {
         title="Traje"
         icon={<Shirt className="size-8 text-destructive" strokeWidth={1.5} aria-hidden />}
       >
-        <p>Venha inspirado no universo de Jogos Vorazes! Distritos, Capital ou do seu jeito.</p>
+        <p className="text-balance">
+          Venha inspirado no universo de Jogos Vorazes! Distritos, Capital ou{" "}
+          <span className="whitespace-nowrap">do seu jeito.</span>
+        </p>
         <p className="title-capitol mt-4 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--destructive)_22%,transparent),transparent_72%)] px-3 py-2.5 text-sm tracking-[0.12em] text-destructive [text-shadow:0_0_12px_color-mix(in_oklab,var(--destructive)_55%,transparent)]">
           (não venha de vermelho)
         </p>
@@ -405,7 +408,7 @@ function DressCode({ next }: PageProps) {
         title="Imersão"
         icon={<Clapperboard className="size-8 text-destructive" strokeWidth={1.5} aria-hidden />}
       >
-        <p>Quer entrar no clima? Assista aos filmes.</p>
+        <p className="text-balance">Quer entrar no clima? Assista aos filmes.</p>
       </Box>
       <NextButton onClick={next}>Aviso</NextButton>
     </>
@@ -428,15 +431,21 @@ function Warning({ next }: PageProps) {
       >
         <p>
           Às 19:45 começa a Colheita, e a noite tem uma programação{" "}
-          <em className="font-semibold text-gold-light">muito</em> específica.
+          <span className="whitespace-nowrap">
+            <em className="font-semibold text-gold-light">muito</em> específica.
+          </span>
         </p>
-        <p>Por isso, é extremamente importante ser pontual.</p>
+        <p className="text-balance">
+          Por isso, é extremamente <span className="whitespace-nowrap">importante ser pontual.</span>
+        </p>
         <p>
           Caso contrário, perderá{" "}
-          <strong className="font-bold text-ember uppercase underline decoration-2 underline-offset-4">
-            muito
-          </strong>{" "}
-          da experiência.
+          <span className="whitespace-nowrap">
+            <strong className="font-bold text-ember uppercase underline decoration-2 underline-offset-4">
+              muito
+            </strong>{" "}
+            da experiência.
+          </span>
         </p>
       </Box>
       <NextButton onClick={next}>Sugestões</NextButton>
