@@ -33,3 +33,4 @@ use the editor.
 - The invite is one route (`src/routes/index.tsx`) whose pages are steps in React state inside `src/components/invite/Invite.tsx`: the soundtrack starts on the first tap and must keep playing, so never split pages into separate routes.
 - Media and the display font are Lovable Assets pointers in `src/assets`; the display font is declared with `@font-face` in `src/styles.css` and used through the `title-capitol` utility.
 - RSVPs are written only by the `confirmPresence` server function (service credentials); `public.rsvps` has no browser access.
+- Keep invitation contact and calendar link construction in the client-safe `src/lib/party.ts` module so their values and time conversion can be tested independently.

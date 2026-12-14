@@ -152,11 +152,15 @@ function Box({
   children: ReactNode;
   icon?: ReactNode;
 }) {
-  const top = { gold: "border-t-primary", ember: "border-t-ember", red: "border-t-destructive" }[
+  const top = { gold: "text-primary", ember: "text-ember", red: "text-destructive" }[
     tone
   ];
   return (
-    <section className={cn("w-full border border-border border-t-[3px] bg-card/70 px-6 py-7", top)}>
+    <section className="relative w-full border border-border bg-card/70 px-6 py-7">
+      <span
+        aria-hidden
+        className={cn("pointer-events-none absolute -top-px -right-px -left-px h-5 rounded-[2px] border-t-[3px] border-r border-l border-current shadow-[0_-5px_18px_-7px_currentColor]", top)}
+      />
       {icon && <div className="mb-3 flex justify-center">{icon}</div>}
       <h2 className="title-capitol text-gold mb-3 text-2xl">{title}</h2>
       <div className="space-y-3 text-xl leading-snug">{children}</div>
