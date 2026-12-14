@@ -6,8 +6,10 @@ import {
   CalendarPlus,
   Check,
   ChevronLeft,
+  Clapperboard,
   Hourglass,
   MapPin,
+  Shirt,
   Volume2,
   VolumeX,
   X,
@@ -217,7 +219,7 @@ function Summons({ next }: PageProps) {
         <span className="text-fire mt-2 block text-[2.6rem]">escolhido</span>
       </h1>
       <div className="mt-4 flex w-full flex-col items-center gap-4">
-        <NextButton onClick={next}>Abrir convite com música</NextButton>
+        <NextButton onClick={next}>Abrir convite</NextButton>
         <p className="flex items-center gap-2 text-base tracking-wide text-muted-foreground">
           <Volume2 className="size-5 text-primary" aria-hidden />
           Aumente o volume para melhor experiência
@@ -278,7 +280,7 @@ function Countdown({ next }: PageProps) {
     <>
       <h1 className="title-capitol text-destructive">
         <span className="block text-2xl tracking-[0.18em]">XVI anos de</span>
-        <span className="mt-3 block text-6xl">Ágata</span>
+        <span className="text-fire mt-3 block text-6xl">Ágata</span>
       </h1>
       <Divider />
       <div>
@@ -357,7 +359,7 @@ function Venue({ next }: PageProps) {
   return (
     <>
       <div className="flex flex-col items-center gap-3">
-        <MapPin className="size-9 text-destructive" aria-hidden />
+        <MapPin className="size-9 text-ember" aria-hidden />
         <h1 className="title-capitol text-fire text-4xl">Espaço Gattai</h1>
       </div>
       <p className="text-xl leading-snug">
@@ -391,17 +393,17 @@ function DressCode({ next }: PageProps) {
       <Box
         tone="ember"
         title="Traje"
-        icon={<span aria-hidden className="text-3xl">🏹</span>}
+        icon={<Shirt className="size-8 text-destructive" strokeWidth={1.5} aria-hidden />}
       >
         <p>Venha inspirado no universo de Jogos Vorazes! Distritos, Capital ou do seu jeito.</p>
-        <p className="title-capitol mt-4 border border-destructive/60 bg-destructive/10 px-3 py-2.5 text-sm tracking-[0.12em] text-destructive shadow-[0_0_20px_-12px_var(--destructive)]">
+        <p className="title-capitol mt-4 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--destructive)_22%,transparent),transparent_72%)] px-3 py-2.5 text-sm tracking-[0.12em] text-destructive [text-shadow:0_0_12px_color-mix(in_oklab,var(--destructive)_55%,transparent)]">
           (não venha de vermelho)
         </p>
       </Box>
       <Box
         tone="gold"
         title="Imersão"
-        icon={<span aria-hidden className="text-3xl">🎬</span>}
+        icon={<Clapperboard className="size-8 text-destructive" strokeWidth={1.5} aria-hidden />}
       >
         <p>Quer entrar no clima? Assista aos filmes.</p>
       </Box>
@@ -558,7 +560,7 @@ function Gifts({ next }: PageProps) {
                 <GiftImage src={giftBottoms.url} alt="Roupas de baixo" w={520} h={475} />
                 <p className={cn(label, "flex flex-col gap-1")}>
                   <span>Bottom</span>
-                  <span>Tamanho 36</span>
+                  <span>Tamanho 36 a 38</span>
                 </p>
               </GiftCard>
               <GiftCard>
@@ -637,14 +639,14 @@ function Rose({ next }: PageProps) {
 
 /* ---------- página 10 ---------- */
 
-function Note({ n, small, children }: { n: number; small?: boolean; children: ReactNode }) {
+function Note({ n, children }: { n: number; children: ReactNode }) {
   return (
-    <li className="flex items-start gap-3 text-left">
-      <span className="title-capitol flex size-7 shrink-0 items-center justify-center rounded-full border border-primary text-xs text-primary">
+    <li className="flex items-start gap-3 text-left font-serif text-lg font-normal">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-primary text-primary">
         {n}
       </span>
       <span
-        className={cn("pt-0.5 text-lg leading-snug", small && "text-muted-foreground")}
+        className="pt-0.5 leading-snug"
       >
         {children}
       </span>
@@ -738,12 +740,12 @@ function Rsvp() {
       </form>
       <ol className="flex w-full flex-col gap-3">
         <Note n={1}>
-          Confirme até dia <strong className="font-semibold text-primary">10 de janeiro</strong>
+          Confirme até dia <span className="text-primary">10 de janeiro</span>
         </Note>
-        <Note n={2} small>
+        <Note n={2}>
           Ao confirmar sua presença, você também confirma sua presença nos jogos
         </Note>
-        <Note n={3} small>
+        <Note n={3}>
           Não se preocupe, os jogos serão coletivos
         </Note>
       </ol>

@@ -1,5 +1,11 @@
 # Ajustes pedidos pela Ágata
 
+- [x] Restaurar a paleta anterior, mantendo “XVI anos de” vermelho e Ágata em degradê claro.
+- [x] Trocar os emojis de Traje e Imersão por ícones contornados vermelhos e retirar a caixa do aviso.
+- [x] Uniformizar fonte e tamanho das mensagens numeradas e atualizar Bottom para 36 a 38.
+- [x] Conferir estes ajustes no convite em celular.
+- [x] Trocar o botão da primeira página para “Abrir convite”, mantendo a música.
+
 - [x] Página 1: retirar somente o círculo ao redor do símbolo de Panem.
 - [x] Página 3: deixar “XVI anos de Ágata” em vermelho.
 - [x] Página 5: retirar “A arena” e deixar o alfinete de localização vermelho.
