@@ -2,24 +2,33 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import * as Dialog from "@radix-ui/react-dialog";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, ChevronLeft, MapPin, Volume2, VolumeX, X } from "lucide-react";
+import {
+  CalendarPlus,
+  Check,
+  ChevronLeft,
+  Hourglass,
+  MapPin,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 
 import seal from "@/assets/panem-seal-hd.png.asset.json";
 import parachute from "@/assets/sponsor-parachute.webp.asset.json";
 import lighter from "@/assets/lighter-symbol.webp.asset.json";
 import rose from "@/assets/white-rose.webp.asset.json";
 import song from "@/assets/hanging-tree.mp3.asset.json";
-import giftTops from "@/assets/gift-tops.webp.asset.json";
+import giftTops from "@/assets/gift-tops-updated.webp.asset.json";
 import giftBottoms from "@/assets/gift-bottoms.webp.asset.json";
 import giftMakeup from "@/assets/gift-makeup.webp.asset.json";
-import giftAccessories from "@/assets/gift-accessories.webp.asset.json";
+import giftAccessories from "@/assets/gift-accessories-updated.webp.asset.json";
 import { confirmPresence } from "@/lib/rsvp.functions";
 import { rsvpSchema } from "@/lib/rsvp";
+import { CALENDAR_URL, PIX_KEY, whatsappConfirmationUrl } from "@/lib/party";
 import { cn } from "@/lib/utils";
 import { Embers } from "./Embers";
 
 const MAPS_URL = "https://maps.app.goo.gl/LSXXJSFoQuLCC36A9";
-const PIX_KEY = "567.936.728-94";
 // 20 de fevereiro de 2027, 19:45 no horário de Brasília.
 const PARTY_START = Date.UTC(2027, 1, 20, 22, 45);
 const LAST_PAGE = 9;
@@ -110,22 +119,22 @@ function Divider({ className }: { className?: string }) {
   );
 }
 
-/** "Caixinha" com cantos decorados em volta do texto. */
+/** Moldura aberta: linhas nos cantos e um filete ornamental no topo. */
 function Frame({ children }: { children: ReactNode }) {
-  const corner = "absolute size-7 border-primary";
+  const corner = "absolute size-8 border-primary/90";
   return (
-    <div className="relative w-full border border-border bg-card/40 px-6 py-10 backdrop-blur-[2px]">
-      <span aria-hidden className={cn(corner, "-top-1 -left-1 border-t-2 border-l-2")} />
-      <span aria-hidden className={cn(corner, "-top-1 -right-1 border-t-2 border-r-2")} />
-      <span aria-hidden className={cn(corner, "-bottom-1 -left-1 border-b-2 border-l-2")} />
-      <span aria-hidden className={cn(corner, "-right-1 -bottom-1 border-r-2 border-b-2")} />
+    <div className="relative w-full bg-linear-to-b from-card/60 to-card/20 px-7 py-10 backdrop-blur-[2px]">
       <span
         aria-hidden
-        className="absolute -top-[5px] left-1/2 size-2.5 -translate-x-1/2 rotate-45 bg-primary"
+        className="absolute top-0 right-8 left-8 h-px bg-linear-to-r from-primary via-gold-light to-primary"
       />
+      <span aria-hidden className={cn(corner, "top-0 left-0 border-t border-l")} />
+      <span aria-hidden className={cn(corner, "top-0 right-0 border-t border-r")} />
+      <span aria-hidden className={cn(corner, "bottom-0 left-0 border-b border-l")} />
+      <span aria-hidden className={cn(corner, "right-0 bottom-0 border-r border-b")} />
       <span
         aria-hidden
-        className="absolute -bottom-[5px] left-1/2 size-2.5 -translate-x-1/2 rotate-45 bg-primary"
+        className="absolute -top-1 left-1/2 size-2 -translate-x-1/2 rotate-45 border border-primary bg-background shadow-[0_0_12px_var(--ember)]"
       />
       {children}
     </div>
@@ -136,14 +145,19 @@ function Box({
   tone,
   title,
   children,
+  icon,
 }: {
   tone: "gold" | "ember" | "red";
   title: string;
   children: ReactNode;
+  icon?: ReactNode;
 }) {
-  const top = { gold: "border-t-primary", ember: "border-t-ember", red: "border-t-destructive" }[tone];
+  const top = { gold: "border-t-primary", ember: "border-t-ember", red: "border-t-destructive" }[
+    tone
+  ];
   return (
     <section className={cn("w-full border border-border border-t-[3px] bg-card/70 px-6 py-7", top)}>
+      {icon && <div className="mb-3 flex justify-center">{icon}</div>}
       <h2 className="title-capitol text-gold mb-3 text-2xl">{title}</h2>
       <div className="space-y-3 text-xl leading-snug">{children}</div>
     </section>
@@ -190,10 +204,10 @@ function Summons({ next }: PageProps) {
         <span className="text-fire mt-2 block text-[2.6rem]">escolhido</span>
       </h1>
       <div className="mt-4 flex w-full flex-col items-center gap-4">
-        <NextButton onClick={next}>Abrir convite</NextButton>
+        <NextButton onClick={next}>Abrir convite com música</NextButton>
         <p className="flex items-center gap-2 text-base tracking-wide text-muted-foreground">
           <Volume2 className="size-5 text-primary" aria-hidden />
-          Ative o som para melhor experiência
+          Aumente o volume para melhor experiência
         </p>
       </div>
     </>
@@ -208,7 +222,7 @@ function Story({ next }: PageProps) {
       <Frame>
         <div className="reveal flex flex-col text-2xl leading-snug">
           <p>Há pessoas que fazem parte da minha história.</p>
-          <p className="title-capitol text-fire mt-3 text-xl">Você é uma delas</p>
+          <p className="title-capitol text-fire mt-3 text-xl">Você é uma delas.</p>
           <p className="mt-9">Uma noite muito especial foi preparada.</p>
           <p className="mt-9 font-semibold text-gold-light italic">
             Venha viver esse momento comigo!
@@ -255,15 +269,19 @@ function Countdown({ next }: PageProps) {
       </h1>
       <Divider />
       <div>
-        <p className="title-capitol text-xl tracking-[0.14em] text-foreground">
+        <p className="title-capitol text-[1.35rem] tracking-[0.14em] text-foreground">
           20 · Fevereiro · 2027
         </p>
-        <p className="title-capitol mt-3 text-sm tracking-[0.16em] text-muted-foreground">
+        <p className="title-capitol mt-3 text-base tracking-[0.14em] text-foreground">
           Sábado · das 19:45 às 2h
         </p>
       </div>
       <div className="w-full">
-        <div className="grid w-full grid-cols-4 gap-2" role="timer" aria-label="Contagem regressiva">
+        <div
+          className="grid w-full grid-cols-4 gap-2"
+          role="timer"
+          aria-label="Contagem regressiva"
+        >
           {cells.map(([label, value]) => (
             <div key={label} className="border border-border bg-card/70 py-4">
               <div className="font-serif text-4xl font-bold text-primary tabular-nums">
@@ -290,7 +308,7 @@ function Spark({ next }: PageProps) {
       <Frame>
         <div className="reveal flex flex-col gap-7 text-2xl leading-snug">
           <p>A Capital preparou o cenário.</p>
-          <p className="title-capitol text-fire text-xl">Mas a faísca é inevitável</p>
+          <p className="title-capitol text-fire text-xl">Mas a faísca é inevitável.</p>
           <p>O espetáculo está prestes a começar.</p>
         </div>
       </Frame>
@@ -330,10 +348,10 @@ function Venue({ next }: PageProps) {
       </p>
       <Divider />
       <div>
-        <p className="title-capitol text-xl tracking-[0.1em] text-gold-light">
+        <p className="title-capitol text-2xl tracking-[0.08em] text-gold-light">
           20 de fevereiro de 2027
         </p>
-        <p className="title-capitol mt-3 text-lg tracking-[0.14em] text-foreground">19:45 – 2h</p>
+        <p className="title-capitol mt-3 text-xl tracking-[0.14em] text-foreground">19:45 – 2h</p>
       </div>
       <div className="flex w-full flex-col gap-4">
         <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn-capitol">
@@ -356,7 +374,7 @@ function DressCode({ next }: PageProps) {
         <p className="font-bold text-destructive">(não venha de vermelho)</p>
       </Box>
       <Box tone="gold" title="Imersão">
-        <p>Quer entrar no clima? Assista os filmes.</p>
+        <p>Quer entrar no clima? Assista aos filmes.</p>
       </Box>
       <NextButton onClick={next}>Aviso</NextButton>
     </>
@@ -371,9 +389,14 @@ function Warning({ next }: PageProps) {
       <p className="title-capitol text-base tracking-[0.16em] text-destructive">
         Recado muito importante
       </p>
-      <Box tone="red" title="Não se atrase">
+      <Box
+        tone="red"
+        title="Não se atrase"
+        icon={<Hourglass className="size-8 text-destructive" strokeWidth={1.5} aria-hidden />}
+      >
         <p>
-          Às 19:45 começa a Colheita, e a noite tem uma programação <em>muito</em> específica.
+          Às 19:45 começa a Colheita, e a noite tem uma programação{" "}
+          <em className="font-semibold text-gold-light">muito</em> específica.
         </p>
         <p>Por isso, é extremamente importante ser pontual.</p>
         <p>
@@ -483,32 +506,32 @@ function Gifts({ next }: PageProps) {
             >
               <X className="size-5" />
             </Dialog.Close>
-            <Dialog.Title className="title-capitol text-gold text-lg">
-              Dos patrocinadores
-            </Dialog.Title>
-            <Dialog.Description className="mt-1 mb-4 text-base text-muted-foreground">
+            <Dialog.Title className="mb-4 text-xl font-semibold text-gold-light">
               Sugestões de presente
+            </Dialog.Title>
+            <Dialog.Description className="sr-only">
+              Seis sugestões de presente para a Ágata
             </Dialog.Description>
             <div className="grid grid-cols-2 gap-3">
               <GiftCard>
-                <GiftImage src={giftTops.url} alt="Roupas de cima" w={520} h={477} />
-                <p className={label}>Tamanho P</p>
+                <GiftImage src={giftTops.url} alt="Roupas de cima" w={1310} h={1201} />
+                <p className={label}>Top - tamanho P</p>
               </GiftCard>
               <GiftCard>
                 <GiftImage src={giftBottoms.url} alt="Roupas de baixo" w={520} h={475} />
-                <p className={label}>Tamanho 38</p>
+                <p className={label}>Bottom - tamanho 36</p>
               </GiftCard>
               <GiftCard>
                 <GiftImage src={giftMakeup.url} alt="Maquiagens e perfumes" w={640} h={320} />
                 <p className={label}>Maquiagens e perfumes</p>
               </GiftCard>
               <GiftCard>
-                <GiftImage src={giftAccessories.url} alt="Bijuterias e bolsas" w={640} h={320} />
+                <GiftImage src={giftAccessories.url} alt="Bijuterias e bolsas" w={1774} h={887} />
                 <p className={label}>Bijuterias e bolsas</p>
               </GiftCard>
               <GiftCard>
                 <p className="text-lg leading-tight">
-                  O que você achar que combina comigo! <span aria-hidden>❤️</span>
+                  Ou o que você achar que combina comigo! <span aria-hidden>❤️</span>
                 </p>
               </GiftCard>
               <GiftCard>
@@ -580,7 +603,9 @@ function Note({ n, small, children }: { n: number; small?: boolean; children: Re
       <span className="title-capitol flex size-7 shrink-0 items-center justify-center rounded-full border border-primary text-xs text-primary">
         {n}
       </span>
-      <span className={cn("pt-0.5 leading-snug", small ? "text-base text-muted-foreground" : "text-lg")}>
+      <span
+        className={cn("pt-0.5 leading-snug", small ? "text-base text-muted-foreground" : "text-lg")}
+      >
         {children}
       </span>
     </li>
@@ -609,6 +634,7 @@ function Rsvp() {
       return;
     }
     setProblem(null);
+    window.open(whatsappConfirmationUrl(parsed.data.fullName), "_blank", "noopener,noreferrer");
     mutation.mutate({ data: parsed.data });
   };
 
@@ -619,10 +645,12 @@ function Rsvp() {
           <Check className="size-10" aria-hidden />
         </div>
         <h1 className="title-capitol text-fire text-3xl">Presença confirmada</h1>
-        <p className="text-2xl leading-snug">
-          {name.trim()}, seu lugar nos jogos está garantido.
-        </p>
+        <p className="text-2xl leading-snug">{name.trim()}, seu lugar nos jogos está garantido.</p>
         <p className="text-xl text-gold-light italic">Que a sorte esteja sempre ao seu favor.</p>
+        <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn-capitol">
+          <CalendarPlus className="size-5" aria-hidden />
+          Adicionar ao calendário
+        </a>
       </>
     );
   }
@@ -664,12 +692,14 @@ function Rsvp() {
             {problem}
           </p>
         )}
-        <button type="submit" disabled={mutation.isPending} className="btn-capitol">
+        <button type="submit" disabled={mutation.isPending || !name.trim()} className="btn-capitol">
           {mutation.isPending ? "Confirmando..." : "Confirmar presença"}
         </button>
       </form>
       <ol className="flex w-full flex-col gap-3">
-        <Note n={1}>Confirme até dia 10 de janeiro</Note>
+        <Note n={1}>
+          Confirme até dia <strong className="font-semibold text-primary">10 de janeiro</strong>
+        </Note>
         <Note n={2} small>
           Ao confirmar sua presença, você também confirma sua presença nos jogos
         </Note>

@@ -13,7 +13,8 @@
 
 @font-face {
   font-family: "BankGothic Md BT";
-  src: url("/__l5e/assets-v1/9cd9c40c-a80e-40b3-9111-d7e14b53e99c/bank-gothic-md-bt.ttf") format("truetype");
+  src: url("/__l5e/assets-v1/9cd9c40c-a80e-40b3-9111-d7e14b53e99c/bank-gothic-md-bt.ttf")
+    format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -95,7 +96,7 @@
   --card-foreground: oklch(0.94 0.03 85);
   --popover: oklch(0.16 0.016 40);
   --popover-foreground: oklch(0.94 0.03 85);
-  --primary: oklch(0.8 0.13 82);
+  --primary: oklch(0.77 0.145 80);
   --primary-foreground: oklch(0.15 0.02 40);
   --secondary: oklch(0.2 0.02 40);
   --secondary-foreground: oklch(0.94 0.03 85);
@@ -108,7 +109,7 @@
   --border: oklch(0.8 0.13 82 / 28%);
   --input: oklch(0.8 0.13 82 / 40%);
   --ring: oklch(0.8 0.13 82);
-  --gold-light: oklch(0.9 0.1 88);
+  --gold-light: oklch(0.87 0.11 84);
   --ember: oklch(0.72 0.19 48);
   --ember-deep: oklch(0.5 0.2 30);
   --paper: oklch(0.99 0.005 85);
@@ -192,7 +193,12 @@
 }
 
 @utility text-fire {
-  background-image: linear-gradient(180deg, var(--gold-light) 5%, var(--ember) 55%, var(--ember-deep) 100%);
+  background-image: linear-gradient(
+    180deg,
+    var(--gold-light) 5%,
+    var(--ember) 55%,
+    var(--ember-deep) 100%
+  );
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 0 14px color-mix(in oklab, var(--ember) 55%, transparent));
@@ -206,8 +212,16 @@
 
 @utility bg-arena {
   background-image:
-    radial-gradient(ellipse 90% 55% at 50% 105%, color-mix(in oklab, var(--ember-deep) 38%, transparent), transparent 70%),
-    radial-gradient(ellipse 80% 50% at 50% 0%, color-mix(in oklab, var(--ember-deep) 14%, transparent), transparent 70%),
+    radial-gradient(
+      ellipse 90% 55% at 50% 105%,
+      color-mix(in oklab, var(--ember-deep) 38%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      color-mix(in oklab, var(--ember-deep) 14%, transparent),
+      transparent 70%
+    ),
     radial-gradient(circle at 50% 50%, transparent 40%, oklch(0.07 0.01 40) 100%);
 }
 
@@ -231,7 +245,11 @@
   box-shadow:
     0 0 0 1px color-mix(in oklab, var(--primary) 0%, transparent),
     0 0 22px -8px color-mix(in oklab, var(--ember) 80%, transparent);
-  transition: box-shadow 0.3s, color 0.3s, transform 0.15s, border-color 0.3s;
+  transition:
+    box-shadow 0.3s,
+    color 0.3s,
+    transform 0.15s,
+    border-color 0.3s;
   &:hover,
   &:focus-visible {
     color: var(--foreground);
@@ -248,42 +266,94 @@
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
 }
 @keyframes hover-float {
-  0%, 100% { transform: translateY(-7px); }
-  50% { transform: translateY(7px); }
+  0%,
+  100% {
+    transform: translateY(-7px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
 }
 @keyframes glow-pulse {
-  0%, 100% { opacity: 0.55; transform: scale(0.94); }
-  50% { opacity: 1; transform: scale(1.08); }
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
 }
 @keyframes spin-slow {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 @keyframes flare {
-  0% { opacity: 0; }
-  45% { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 .reveal > * {
   animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.reveal > *:nth-child(1) { animation-delay: 0.15s; }
-.reveal > *:nth-child(2) { animation-delay: 0.5s; }
-.reveal > *:nth-child(3) { animation-delay: 0.85s; }
-.reveal > *:nth-child(4) { animation-delay: 1.2s; }
-.reveal > *:nth-child(5) { animation-delay: 1.55s; }
-.reveal > *:nth-child(6) { animation-delay: 1.9s; }
-.reveal > *:nth-child(7) { animation-delay: 2.25s; }
-.reveal > *:nth-child(n + 8) { animation-delay: 2.6s; }
+.reveal > *:nth-child(1) {
+  animation-delay: 0.15s;
+}
+.reveal > *:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.reveal > *:nth-child(3) {
+  animation-delay: 0.85s;
+}
+.reveal > *:nth-child(4) {
+  animation-delay: 1.2s;
+}
+.reveal > *:nth-child(5) {
+  animation-delay: 1.55s;
+}
+.reveal > *:nth-child(6) {
+  animation-delay: 1.9s;
+}
+.reveal > *:nth-child(7) {
+  animation-delay: 2.25s;
+}
+.reveal > *:nth-child(n + 8) {
+  animation-delay: 2.6s;
+}
 
-@utility animate-hover-float { animation: hover-float 4.5s ease-in-out infinite; }
-@utility animate-glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
-@utility animate-spin-slow { animation: spin-slow 40s linear infinite; }
-@utility animate-flare { animation: flare 1.6s ease-in-out both; }
+@utility animate-hover-float {
+  animation: hover-float 4.5s ease-in-out infinite;
+}
+@utility animate-glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+@utility animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+@utility animate-flare {
+  animation: flare 1.6s ease-in-out both;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal > *,
